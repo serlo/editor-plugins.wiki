@@ -1,6 +1,6 @@
-First clone this repository using [git](https://git-scm.com/) with the following command:
+First, clone this repository using [git](https://git-scm.com/) with the following command:
 
-`git clone https://git-scm.com/`
+`git clone https://github.com/serlo-org/ory-editor-plugins.git`
 
 To run the storybook, you will need [node.js](https://nodejs.org/en/) version 8 or greater and [yarn](https://yarnpkg.com/lang/en/docs/install/#debian-stable) package manager.  
 
