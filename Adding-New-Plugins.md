@@ -5,9 +5,10 @@
 To add a new plugin, create a folder in `plugins/layout` for layout plugins or `plugins/content` for content plugins
 (details for these types are documented by ORY in the [User Guide on gitbook](https://ory.gitbooks.io/editor/content/#how-it-works).)
 
-In the folder you need a few things (they can be copied as templates from the folder `plugins/template`:
+In the folder you need a few things (they can be copied as templates from the folder `plugins/template`):
 
 * `package.json`: with `name` as used for import, `"version": "0.0.0"` (so it is resolved correctly by `lerna`), scripts as in the other plugins and `peerDependencies` to `react` and `react-dom`
+* `LICENSE`: Apache 2.0 License file
 * `README.md`: with the package name for later npm export
 * `src` folder with the source files for the plugin. Serlo plugin developers typically break the src files into the following parts
 	* `index.js` - Exports the plugin definition for the editor.
@@ -78,7 +79,7 @@ version: '1.0.0'
 ```
 The name and version are defined in the `plugin.js` file for use across multiple documents in the ory code base, this avoids inconsistencies in naming and versioning that could prevent the plugin from being properly loaded. 
 
-The second line exports the React component, which we'll examine later on, but bascially the React component defines all the behaviour of your plugin.
+The second line exports the React component, which we'll examine later on, but basically the React component defines all the behaviour of your plugin.
 
 The last two lines export the Icon and text title for the editor menu.
 
@@ -94,7 +95,7 @@ export default {
   Component: Highlight
 }
 ```
-Notice that the `index.render.js` imports Highlight from `./Component/Display` instead of `./Component/`. This will be explained later, but this is for the same basic reason that we have two plugin definitions, `./Component/Display` contains everything in the the React component that  is needed for the renderer.
+Notice that the `index.render.js` imports Highlight from `./Component/Display` instead of `./Component/`. This will be explained later, but this is for the same basic reason that we have two plugin definitions, `./Component/Display` contains everything in the React component that  is needed for the renderer.
 
 #### The React Component
 The react component defines all of the behaviour of your plugin.
