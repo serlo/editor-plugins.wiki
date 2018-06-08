@@ -18,7 +18,7 @@ In the folder you need a few things (they can be copied as templates from the fo
 	*	`component` - the component - 
 	* `index.css` - an optional css stylesheet (styles are often defined in component js files)
 
-The file tree of editor plugins will be described in greater detail in the **SECTION**
+The file tree of editor plugins will be described in greater detail
 
 ### Test new plugins in the example
 
