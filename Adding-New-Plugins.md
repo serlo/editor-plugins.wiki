@@ -12,13 +12,11 @@ In the folder you need a few things (they can be copied as templates from the fo
 * `README.md`: with the package name for later npm export
 * `src` folder with the source files for the plugin. Serlo plugin developers typically break the src files into the following parts
 	* `index.js` - Exports the plugin definition for the editor.
-	* `index.render.js` - a shortened index.js for rendering only (not editing)
+	* `index.render.js` - a shortened index.js for static html output
 	* `index.stories.js` - defines the stories for the storybook - add a story for every distinct test case for convenient testing. 
 	* `plugin.js` - exports the name and version of the plugin for use in all index files
 	*	`component` - the component - 
 	* `index.css` - an optional css stylesheet (styles are often defined in component js files)
-
-The file tree of editor plugins will be described in greater detail
 
 ### Test new plugins in the example
 
@@ -53,10 +51,10 @@ The file tree of the highlight plugin (before installing packages) is as follows
    └── plugin.js
 ```
 At the Root directory some necessary files are included, but we're only interested in the package.json (to which we will later return). The source files are stored in the src directory.
-`index.css` is an optional style sheet, one can also set styles in the js files - this is standard for in the Serlo development process for plugins. We will first examine the `index.js` file, it contains the definition of the plugin.
+`index.css` is an optional style sheet, one can also set styles in the js files - this is standard in the Serlo development process for plugins. We will first examine the `index.js` file, it contains the definition of the plugin.
 
 ##### The Plugin Definition
-The plugin definition is used when the plugin is imported by the storybook in `ory-editor-plugins/.storybook/helpers/Renderer.js`. It exports every part of the plugin.
+The plugin definition is the interface to the editor. It is imported in `ory-editor-plugins/.storybook/helpers/Renderer.js`. It exports every part of the plugin.
 ``` jsx
 import InfoIcon from 'material-ui-icons/Code'
 import React from 'react'
@@ -77,14 +75,14 @@ The fourth imports the name and version info from `./src/plugin.js`.  The first 
 name: 'schul-cloud/content/highlight',
 version: '1.0.0'
 ```
-The name and version are defined in the `plugin.js` file for use across multiple documents in the ory code base, this avoids inconsistencies in naming and versioning that could prevent the plugin from being properly loaded. 
+The name and version are defined in the `plugin.js` file to be imported by the two plugin defintions, this avoids inconsistencies in naming and versioning that could prevent the plugin from being properly loaded. 
 
 The second line exports the React component, which we'll examine later on, but basically the React component defines all the behaviour of your plugin.
 
 The last two lines export the Icon and text title for the editor menu.
 
 ###### The secondary plugin definition
-`index.js` only defines the plugin for the editor state. To save on memory usage, we use the definition in `index.render.js` when in render mode. This file is simply a shortened version of the `index.js` file which exports only the parts needed for the renderer. The plugin name and version and the react component:
+`index.js` only defines the plugin for the editor state. To save on memory usage, we use the definition in `index.render.js` for static html output. This file is simply a shortened version of the `index.js` file which exports only the parts needed for the renderer. The plugin name and version and the react component:
 ``` jsx
 import Highlight from './Component/Display'
 
@@ -95,7 +93,7 @@ export default {
   Component: Highlight
 }
 ```
-Notice that the `index.render.js` imports Highlight from `./Component/Display` instead of `./Component/`. This will be explained later, but this is for the same basic reason that we have two plugin definitions, `./Component/Display` contains everything in the React component that  is needed for the renderer.
+Notice that the `index.render.js` imports Highlight from `./Component/Display` instead of `./Component/`. This will be explained later, but this is for the same basic reason that we have two plugin definitions, `./Component/Display` contains everything in the React component that is needed for the renderer.
 
 #### The React Component
 The react component defines all of the behaviour of your plugin.
@@ -107,7 +105,7 @@ Component
 └── Input
   	└── index.js
 ```
-Here the react component of the highlight plugin is separated into three parts, the Display component, the input component and the component definition for the edit state. 
+Here the react component of the highlight plugin is separated into three parts, the display component, the input component and the component definition for the edit state. 
 
 ##### The component definition
 We'll first consider the the component definition which is imported in `/src/index.js`:
@@ -156,7 +154,7 @@ The preprocessor statements import React, Component from React, `./Display/index
 Next we look at the definition of the input forms seen in the edit mode:
 ##### Input/index.js
 
-This part of the component handles input in edit mode. And is only imported in /src/Component/index.js because it is not needed when in render mode.
+This part of the component handles input in edit mode. And is only imported in /src/Component/index.js because it is not needed for the static html output.
 ``` jsx
 import React, { Component } from 'react'
 
